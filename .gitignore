@@ -1,3 +1,22 @@
-*__pycache__
-*dados
-projeto_base
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Dados gerados em tempo de execucao (a pasta e mantida pelo .gitkeep)
+dados/*
+!dados/.gitkeep
+
+# Temporarios e build
+*.o
+*.obj
+*.exe
+projeto_base/
+
+# Editores e sistema
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
