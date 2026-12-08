@@ -85,29 +85,47 @@
 ## Estrutura final
 
 ```
-banco_digital/
-├─ principal.py
-├─ ponte.py
-├─ telas.py
-├─ tema.py
-├─ banco.asm
+banco-digital-aaac/
+├─ backend/
+│  ├─ banco.asm
+│  └─ include/
+│     ├─ constantes.inc
+│     └─ macros.inc
+├─ frontend/
+│  ├─ principal.py
+│  ├─ ponte.py
+│  ├─ telas.py
+│  └─ tema.py
+├─ docs/
+├─ testes/
+├─ scripts/
 ├─ Mars4_5.jar
 └─ dados/
-   ├─ comando.txt
-   ├─ resposta.txt
+   ├─ entrada.txt
+   ├─ saida.txt
    ├─ contas.txt
    └─ extrato.txt
 ```
+
+## Convenções do projeto
+
+- **separador de campos:** `|` (pipe)
+- **dinheiro:** sempre em centavos, inteiro (ex.: `R$ 12,34` = `1234`)
+- **pastas:** `backend/` para Assembly, `frontend/` para Python/Tkinter
+- **arquivos de troca:** `dados/entrada.txt` (Python grava, MIPS lê) e `dados/saida.txt` (MIPS grava, Python lê)
+- **resposta de sucesso:** `OK|campo1|campo2`
+- **resposta de erro:** `ERRO|codigo|mensagem`
+- **execução:** sempre a partir da raiz do projeto (os caminhos de `dados/` são relativos a ela)
 
 `Mars4_5.jar` 
 
 ## Arquivos 
 
-principal.py 
-ponte.py 
-telas.py
-tema.py 
-banco.asm 
+frontend/principal.py 
+frontend/ponte.py 
+frontend/telas.py
+frontend/tema.py 
+backend/banco.asm 
 
 ## Nomes internos
 
@@ -163,7 +181,7 @@ iniciar_resposta
 
 ## Etapa 1 — Fundação do backend em assembly
 
-Montar `banco.asm` do zero: seção de dados, leitura de `comando.txt`, separação de campos por `;`, tabela de despacho, buffer de resposta, conversão texto↔inteiro e saída padrão `OK`/`ERRO`.
+Montar `banco.asm` do zero: seção de dados, leitura de `entrada.txt`, separação de campos por `|`, tabela de despacho, buffer de resposta, conversão texto↔inteiro e saída padrão `OK`/`ERRO`.
 
 **Aprendizado:** syscalls de arquivo do MARS, layout de memória, ponteiros, operações byte a byte, pilha, convenção de chamada, `atoi`/`itoa`, controle de buffers.
 
@@ -175,7 +193,7 @@ Implementar `ler_arquivo`, `escrever_arquivo`, `procurar_conta`, `carregar_conta
 
 ## Etapa 3 — Aplicação Python base
 
-Criar `tema.py`, `ponte.py`, `principal.py` e as três telas iniciais: login, cadastro e painel. Ponte escreve `comando.txt`, roda o MARS e lê `resposta.txt`. Troca de Frames na mesma janela.
+Criar `tema.py`, `ponte.py`, `principal.py` e as três telas iniciais: login, cadastro e painel. Ponte escreve `entrada.txt`, roda o MARS e lê `saida.txt`. Troca de Frames na mesma janela.
 
 **Aprendizado:** estrutura de Frames no Tkinter, ciclo de vida de tela, subprocess para o MARS, protocolo por arquivo, formatação de centavos, estado da sessão.
 
