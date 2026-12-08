@@ -1,0 +1,9 @@
+# Normaliza o fim de linha no repositorio (o Git guarda sempre LF)
+* text=auto
+
+# Binarios: nunca tratar como texto
+*.jar binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.exe binary
