@@ -32,8 +32,7 @@ banco-digital-aaac/
 ├── docs/               documentação e decisões
 ├── testes/             casos de teste do backend
 ├── scripts/            execução e testes automatizados
-├── Mars4_5.jar         simulador
-└── Ideias_projeto.md   plano do grupo
+└── Mars4_5.jar         simulador
 ```
 
 ## Requisitos
@@ -65,7 +64,8 @@ Casos de teste:
 
 ## Documentação
 
+- [Escopo](docs/escopo.md) — o que o sistema deve ter
+- [Plano de construção](docs/plano.md) — como e em que ordem
 - [Protocolo interface ↔ backend](docs/protocolo.md)
 - [Arquitetura](docs/arquitetura.md)
 - [Decisões](docs/decisoes.md)
-- [Plano de implementação](Ideias_projeto.md)
