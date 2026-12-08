@@ -13,9 +13,9 @@ Simulação de banco digital com **backend em Assembly MIPS** (executado no MARS
 
 A interface não chama o Assembly diretamente. A comunicação é feita por arquivos:
 
-1. `interface/ponte.py` grava o comando em `dados/comando.txt`
+1. `frontend/ponte.py` grava o comando em `dados/entrada.txt`
 2. executa o MARS sem abrir janela
-3. `banco/banco.asm` lê o comando, processa e grava `dados/resposta.txt`
+3. `backend/banco.asm` lê o comando, processa e grava `dados/saida.txt`
 4. `ponte.py` lê a resposta e a tela é atualizada
 
 O contrato entre as duas partes está em [`docs/protocolo.md`](docs/protocolo.md).
@@ -24,10 +24,10 @@ O contrato entre as duas partes está em [`docs/protocolo.md`](docs/protocolo.md
 
 ```
 banco-digital-aaac/
-├── banco/              backend em Assembly MIPS
+├── backend/            backend em Assembly MIPS
 │   ├── banco.asm       programa principal
 │   └── include/        constantes e macros (.inc)
-├── interface/          interface em Python/Tkinter
+├── frontend/           interface em Python/Tkinter
 ├── dados/              arquivos de execução (não versionados)
 ├── docs/               documentação e decisões
 ├── testes/             casos de teste do backend

@@ -3,10 +3,10 @@
 # Alvo: MIPS 32 bits, MARS 4.5
 #
 # Fluxo de uma operacao:
-#   1. le   dados/comando.txt
-#   2. separa os campos por ';'
+#   1. le   dados/entrada.txt
+#   2. separa os campos por '|'
 #   3. despacha para a operacao
-#   4. grava dados/resposta.txt
+#   4. grava dados/saida.txt
 #
 # Contrato completo: docs/protocolo.md
 # Executar sempre a partir da RAIZ do projeto (cwd = raiz),
@@ -22,17 +22,17 @@
 .include "include/macros.inc"
 
 .data
-    arq_comando:   .asciiz "dados/comando.txt"
-    arq_resposta:  .asciiz "dados/resposta.txt"
+    arq_entrada:   .asciiz "dados/entrada.txt"
+    arq_saida:     .asciiz "dados/saida.txt"
 
     # respostas provisorias do esqueleto
-    resp_info:     .asciiz "OK;1;0\n"
-    resp_erro_cmd: .asciiz "ERRO;5;comando desconhecido\n"
-    resp_erro_arq: .asciiz "ERRO;1;comando.txt nao encontrado\n"
+    resp_info:     .asciiz "OK|1|0\n"
+    resp_erro_cmd: .asciiz "ERRO|5|comando desconhecido\n"
+    resp_erro_arq: .asciiz "ERRO|1|entrada.txt nao encontrado\n"
 
     cmd_info:      .asciiz "INFO"
 
-    buf_comando:   .space TAM_BUFFER
+    buf_entrada:   .space TAM_BUFFER
 
 .text
 .globl programa_principal
@@ -47,12 +47,12 @@ programa_principal:
     jal encerrar_programa
 
 # ------------------------------------------------------------
-# ler_comando - abre dados/comando.txt e le para buf_comando
+# ler_comando - abre dados/entrada.txt e le para buf_entrada
 # saida: $s1 = bytes lidos, ou -1 se nao conseguiu abrir
 # ------------------------------------------------------------
 ler_comando:
     li   $v0, SYS_OPEN
-    la   $a0, arq_comando
+    la   $a0, arq_entrada
     li   $a1, ABRIR_LEITURA
     li   $a2, 0
     syscall
@@ -61,7 +61,7 @@ ler_comando:
 
     li   $v0, SYS_READ
     move $a0, $s0
-    la   $a1, buf_comando
+    la   $a1, buf_entrada
     li   $a2, TAM_BUFFER
     syscall
     move $s1, $v0
@@ -71,7 +71,7 @@ ler_comando:
     syscall
 
     # termina a string com '\0'
-    la   $t0, buf_comando
+    la   $t0, buf_entrada
     addu $t0, $t0, $s1
     sb   $zero, 0($t0)
     jr   $ra
@@ -82,7 +82,7 @@ ler_falhou:
 
 # ------------------------------------------------------------
 # despachar_operacao - decide qual operacao executar
-# entrada: buf_comando, $s1
+# entrada: buf_entrada, $s1
 # saida:   $s2 = endereco da resposta
 #
 # TODO: trocar por tabela de despacho (Etapa 1 do plano)
@@ -91,7 +91,7 @@ despachar_operacao:
     bltz $s1, despachar_arquivo   # -1 = falha ao abrir
     beqz $s1, despachar_erro      # 0  = arquivo vazio
 
-    la   $t0, buf_comando
+    la   $t0, buf_entrada
     la   $t1, cmd_info
     li   $t2, 4
 comparar_info:
@@ -117,14 +117,14 @@ despachar_arquivo:
     jr   $ra
 
 # ------------------------------------------------------------
-# gravar_resposta - grava $s2 em dados/resposta.txt
+# gravar_resposta - grava $s2 em dados/saida.txt
 # ------------------------------------------------------------
 gravar_resposta:
     addiu $sp, $sp, -4
     sw    $ra, 0($sp)
 
     li   $v0, SYS_OPEN
-    la   $a0, arq_resposta
+    la   $a0, arq_saida
     li   $a1, ABRIR_ESCRITA
     li   $a2, 0
     syscall

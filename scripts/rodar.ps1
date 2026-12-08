@@ -7,7 +7,7 @@ $raiz = Split-Path -Parent $PSScriptRoot
 
 Push-Location $raiz
 try {
-    python -m interface.principal
+    python -m frontend.principal
 } finally {
     Pop-Location
 }

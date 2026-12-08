@@ -2,7 +2,7 @@
 #
 # Uso (a partir da raiz do projeto):
 #     .\scripts\executar_banco.ps1 -Comando "INFO"
-#     .\scripts\executar_banco.ps1 -Comando "CAD;ana;1234;00000000000"
+#     .\scripts\executar_banco.ps1 -Comando "CAD|ana|1234|00000000000"
 
 param(
     [Parameter(Mandatory = $true)]
@@ -11,21 +11,21 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$raiz      = Split-Path -Parent $PSScriptRoot
-$jar       = Join-Path $raiz "Mars4_5.jar"
-$asm       = Join-Path $raiz "banco\banco.asm"
+$raiz       = Split-Path -Parent $PSScriptRoot
+$jar        = Join-Path $raiz "Mars4_5.jar"
+$asm        = Join-Path $raiz "backend\banco.asm"
 $pastaDados = Join-Path $raiz "dados"
-$comando   = Join-Path $pastaDados "comando.txt"
-$resposta  = Join-Path $pastaDados "resposta.txt"
+$entrada    = Join-Path $pastaDados "entrada.txt"
+$saida      = Join-Path $pastaDados "saida.txt"
 
 New-Item -ItemType Directory -Force -Path $pastaDados | Out-Null
 
 # Grava o comando em UTF-8 sem BOM, com quebra de linha no fim.
 $utf8SemBom = New-Object System.Text.UTF8Encoding($false)
-[System.IO.File]::WriteAllText($comando, "$Comando`n", $utf8SemBom)
+[System.IO.File]::WriteAllText($entrada, "$Comando`n", $utf8SemBom)
 
 # Remove a resposta anterior para nao ler resultado velho.
-if (Test-Path $resposta) { Remove-Item $resposta -Force }
+if (Test-Path $saida) { Remove-Item $saida -Force }
 
 Push-Location $raiz
 try {
@@ -34,9 +34,9 @@ try {
     Pop-Location
 }
 
-if (-not (Test-Path $resposta)) {
-    Write-Error "O backend nao gerou dados/resposta.txt"
+if (-not (Test-Path $saida)) {
+    Write-Error "O backend nao gerou dados/saida.txt"
     exit 1
 }
 
-Get-Content $resposta -Raw
+Get-Content $saida -Raw

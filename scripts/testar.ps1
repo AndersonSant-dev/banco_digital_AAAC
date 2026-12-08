@@ -5,12 +5,12 @@ $ErrorActionPreference = "Stop"
 
 $raiz       = Split-Path -Parent $PSScriptRoot
 $jar        = Join-Path $raiz "Mars4_5.jar"
-$asm        = Join-Path $raiz "banco\banco.asm"
+$asm        = Join-Path $raiz "backend\banco.asm"
 $pastaDados = Join-Path $raiz "dados"
 $casos      = Join-Path $raiz "testes\casos"
 
-$comando  = Join-Path $pastaDados "comando.txt"
-$resposta = Join-Path $pastaDados "resposta.txt"
+$entrada  = Join-Path $pastaDados "entrada.txt"
+$saida    = Join-Path $pastaDados "saida.txt"
 
 New-Item -ItemType Directory -Force -Path $pastaDados | Out-Null
 
@@ -23,14 +23,14 @@ if (-not $pastas) {
 $falhas = 0
 
 foreach ($caso in $pastas) {
-    $entrada  = Join-Path $caso.FullName "entrada.txt"
-    $esperado = Join-Path $caso.FullName "esperado.txt"
+    $arquivoEntrada  = Join-Path $caso.FullName "entrada.txt"
+    $arquivoEsperado = Join-Path $caso.FullName "esperado.txt"
 
-    if (-not (Test-Path $entrada)) { continue }
-    if (-not (Test-Path $esperado)) { continue }
+    if (-not (Test-Path $arquivoEntrada)) { continue }
+    if (-not (Test-Path $arquivoEsperado)) { continue }
 
-    Copy-Item $entrada $comando -Force
-    if (Test-Path $resposta) { Remove-Item $resposta -Force }
+    Copy-Item $arquivoEntrada $entrada -Force
+    if (Test-Path $saida) { Remove-Item $saida -Force }
 
     Push-Location $raiz
     try {
@@ -39,13 +39,13 @@ foreach ($caso in $pastas) {
         Pop-Location
     }
 
-    $obtido = if (Test-Path $resposta) {
-        (Get-Content $resposta -Raw).Trim()
+    $obtido = if (Test-Path $saida) {
+        (Get-Content $saida -Raw).Trim()
     } else {
         "<sem resposta>"
     }
 
-    $alvo = (Get-Content $esperado -Raw).Trim()
+    $alvo = (Get-Content $arquivoEsperado -Raw).Trim()
 
     if ($obtido -eq $alvo) {
         Write-Host "OK    $($caso.Name)" -ForegroundColor Green

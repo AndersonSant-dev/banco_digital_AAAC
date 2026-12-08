@@ -5,11 +5,12 @@ decisão for tomada ou revista.
 
 | Data | Decisão | Motivo |
 |---|---|---|
-| 2026-12-08 | Comunicação por arquivo (`comando.txt` / `resposta.txt`) | o MARS não expõe API para o Python; validado na prática |
-| 2026-12-08 | Separador `;` | já definido no plano do grupo (`Ideias_projeto.md`) |
+| 2026-12-08 | Comunicação por arquivo (`entrada.txt` / `saida.txt`) | o MARS não expõe API para o Python; validado na prática |
+| 2026-12-08 | Separador `\|` (revisto) | testado e validado primeiro; substitui o `;` do plano inicial |
 | 2026-12-08 | Dinheiro em centavos, inteiro | evita erro de ponto flutuante e simplifica o Assembly |
 | 2026-12-08 | MARS executado sem janela (`nc`) | evita uma janela Java piscando na interface |
-| 2026-12-08 | `banco/include/` com `.include` | testado no MARS 4.5; o caminho é relativo ao arquivo |
+| 2026-12-08 | `backend/include/` com `.include` | testado no MARS 4.5; o caminho é relativo ao arquivo |
+| 2026-12-08 | Pastas `backend/` e `frontend/` | separa claramente as duas tecnologias do projeto |
 | 2026-12-08 | Um `banco.asm` principal | segue o plano do grupo; `include/` só para constantes e macros |
 | 2026-12-08 | `dados/` fora do Git | são arquivos de execução, não código |
 | 2026-12-08 | Erros com código numérico | permite a interface tratar cada caso sem comparar texto |
@@ -18,7 +19,7 @@ decisão for tomada ou revista.
 
 | Tema | O que falta decidir |
 |---|---|
-| Formato de `contas.txt` | largura fixa por campo ou separado por `;` |
+| Formato de `contas.txt` | largura fixa por campo ou separado por `\|` |
 | Formato de `extrato.txt` | uma linha por movimentação (append) |
 | Número da conta | sequencial, CPF ou gerado |
 | Limite do cartão | valor fixo ou proporcional à renda |
