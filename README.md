@@ -69,3 +69,5 @@ Casos de teste:
 - [Protocolo interface ↔ backend](docs/protocolo.md)
 - [Arquitetura](docs/arquitetura.md)
 - [Decisões](docs/decisoes.md)
+- [Publicação das branches](docs/publicacao.md)
+- [Como contribuir](CONTRIBUTING.md)
