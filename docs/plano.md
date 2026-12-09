@@ -83,6 +83,36 @@ Os scripts já passam a lista completa.
 | `backend/*.asm` | backend em Assembly MIPS (ver "Módulos do backend") |
 | `testes/python/` | testes das funções da ponte (inclui integração com o MARS) |
 
+## Telas e comandos
+
+Mapa entre tela, comando e etapa. Cada linha é uma tela e o comando que ela
+chama no backend.
+
+| Tela | Comando | Resposta de sucesso | Backend | Tela |
+|---|---|---|---|---|
+| Login | `LOGIN` | `OK\|numero` | 2 | ✅ |
+| Cadastro | `CAD` | `OK\|numero` | 2 | ✅ |
+| Conta (painel) | `INFO` | `OK\|nome\|saldo` | 2 | ✅ |
+| Depósito | `DEPOSITO` | `OK\|novo_saldo` | 4 | 4 |
+| Pix — pagar | `QR` | `OK\|novo_saldo` | 4 | 4 |
+| Pix — chave | `CHAVE` | `OK` | 4 | 4 |
+| Caixinha — guardar | `GUARDAR` | `OK\|novo_saldo` | 4 | 4 |
+| Caixinha — resgatar | `RESGATAR` | `OK\|novo_saldo` | 4 | 4 |
+| Cartão — compra | `COMPRA` | `OK\|novo_saldo` | 4 | 4 |
+| Cartão — fatura | `FATURA` | `OK\|valor_fatura` | 4 | 4 |
+| Recarga | `RECARGA` | `OK\|novo_saldo` | 4 | 4 |
+| Empréstimo — pegar | `EMPPEGAR` | `OK\|novo_saldo` | 5 | 5 |
+| Empréstimo — pagar | `EMPPAGAR` | `OK\|novo_saldo` | 5 | 5 |
+| Empréstimo — renegociar | `EMPRENEG` | `OK\|novo_valor` | 5 | 5 |
+| Extrato | — * | — | 2 * | 5 |
+| ADMIN | `LISTAR` | `OK\|numero\|nome\|saldo...` | 5 | 5 |
+
+`✅` = tela já existe. A coluna **Backend** é a etapa em que o comando real
+entra; hoje o esqueleto só responde `INFO` sem argumento, com `OK|1|0` fixo.
+
+\* O `extrato.asm` já tem `ler_extrato` contratado (Etapa 2), mas **não existe
+comando de extrato no protocolo**. É uma lacuna a resolver na Etapa 5.
+
 ## Nomes internos
 
 ### Classes Python
