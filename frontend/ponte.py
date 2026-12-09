@@ -110,12 +110,12 @@ def converter_dinheiro(texto: str) -> int:
     if not limpo:
         raise ValueError("valor vazio")
     if not any(caractere.isdigit() for caractere in limpo):
-        raise ValueError("valor invalido")
+        raise ValueError("valor inválido")
 
     sinal = -1 if limpo.startswith("-") else 1
     limpo = limpo.lstrip("+-")
     if any(caractere not in "0123456789.," for caractere in limpo):
-        raise ValueError("use apenas numeros, ponto e virgula")
+        raise ValueError("use apenas números, ponto e vírgula")
 
     if "," in limpo and "." in limpo:
         # o ultimo separador e o decimal; o outro e milhar
@@ -126,14 +126,14 @@ def converter_dinheiro(texto: str) -> int:
             inteiro, decimal = limpo.rsplit(".", 1)
             inteiro = inteiro.replace(",", "")
         if "." in inteiro or "," in inteiro:
-            raise ValueError("valor invalido")
+            raise ValueError("valor inválido")
     elif "," in limpo:
         inteiro, decimal = limpo.rsplit(",", 1)
         if "," in inteiro:
-            raise ValueError("valor invalido")
+            raise ValueError("valor inválido")
         inteiro = inteiro.replace(".", "")
         if "." in inteiro:
-            raise ValueError("valor invalido")
+            raise ValueError("valor inválido")
     elif "." in limpo:
         partes = limpo.split(".")
         milhar = len(partes) > 1 and all(len(parte) == 3 for parte in partes[1:])
@@ -142,17 +142,17 @@ def converter_dinheiro(texto: str) -> int:
         else:
             inteiro, decimal = limpo.rsplit(".", 1)
             if "." in inteiro:
-                raise ValueError("valor invalido")
+                raise ValueError("valor inválido")
     else:
         inteiro, decimal = limpo, ""
 
     inteiro = inteiro or "0"
     if not inteiro.isdigit():
-        raise ValueError("valor invalido")
+        raise ValueError("valor inválido")
     if decimal and not decimal.isdigit():
-        raise ValueError("valor invalido")
+        raise ValueError("valor inválido")
     if len(decimal) > 2:
-        raise ValueError("use no maximo duas casas decimais")
+        raise ValueError("use no máximo duas casas decimais")
 
     decimal = (decimal + "00")[:2]
     total = int(inteiro) * 100 + int(decimal)
@@ -177,9 +177,9 @@ def montar_comando(*campos: object) -> str:
     partes = [str(campo).strip() for campo in campos]
     for parte in partes:
         if SEPARADOR in parte:
-            raise ErroDaPonte(0, f"o caractere {SEPARADOR} e reservado e nao pode ser digitado")
+            raise ErroDaPonte(0, f"o caractere {SEPARADOR} é reservado e não pode ser digitado")
         if "\n" in parte or "\r" in parte:
-            raise ErroDaPonte(0, "quebra de linha nao pode ser digitada")
+            raise ErroDaPonte(0, "quebra de linha não pode ser digitada")
     return SEPARADOR.join(partes)
 
 
@@ -206,9 +206,9 @@ def interpretar_resposta(texto: str) -> Resultado:
 def verificar_ambiente() -> tuple[bool, str]:
     """Diz se Java e MARS estao disponiveis, para a tela avisar cedo."""
     if shutil.which("java") is None:
-        return False, "Java nao encontrado no PATH"
+        return False, "Java não encontrado no PATH"
     if not SIMULADOR.is_file():
-        return False, "Mars4_5.jar nao encontrado na raiz do projeto"
+        return False, "Mars4_5.jar não encontrado na raiz do projeto"
     return True, "Java e MARS prontos"
 
 
@@ -225,9 +225,9 @@ def chamar_banco(comando: str) -> str:
 
     java = shutil.which("java")
     if java is None:
-        raise ErroDaPonte(0, "Java nao encontrado no PATH. Instale o Java 8 ou superior.")
+        raise ErroDaPonte(0, "Java não encontrado no PATH. Instale o Java 8 ou superior.")
     if not SIMULADOR.is_file():
-        raise ErroDaPonte(0, f"simulador nao encontrado: {SIMULADOR}")
+        raise ErroDaPonte(0, f"simulador não encontrado: {SIMULADOR}")
 
     PASTA_DADOS.mkdir(parents=True, exist_ok=True)
     with open(ARQUIVO_ENTRADA, "w", encoding="utf-8", newline="\n") as arquivo:
@@ -259,12 +259,12 @@ def chamar_banco(comando: str) -> str:
     except subprocess.TimeoutExpired:
         raise ErroDaPonte(0, f"o MARS demorou mais de {TEMPO_LIMITE}s e foi interrompido")
     except OSError as erro:
-        raise ErroDaPonte(0, f"nao foi possivel executar o Java: {erro}")
+        raise ErroDaPonte(0, f"não foi possível executar o Java: {erro}")
 
     if not ARQUIVO_SAIDA.is_file():
         saida_mars = (processo.stdout or "").strip() or (processo.stderr or "").strip()
         detalhe = saida_mars[:400] or "sem mensagem"
-        raise ErroDaPonte(0, f"o backend nao gerou saida.txt. MARS: {detalhe}")
+        raise ErroDaPonte(0, f"o backend não gerou saida.txt. MARS: {detalhe}")
 
     return ARQUIVO_SAIDA.read_text(encoding="utf-8", errors="replace")
 

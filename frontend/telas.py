@@ -18,8 +18,27 @@ def botao(pai, texto, acao, estilo="Secundario.TButton"):
     return ttk.Button(pai, text=texto, command=acao, style=estilo, cursor="hand2")
 
 
+MENSAGENS_DE_ERRO = {
+    1: "Conta não encontrada",
+    2: "Senha inválida",
+    3: "Saldo insuficiente",
+    4: "Valor inválido",
+    5: "Comando desconhecido",
+    6: "Campo vazio",
+    7: "Operação não permitida",
+}
+
+
 def erro_texto(erro: ponte.ErroDaPonte) -> str:
-    return f"codigo {erro.codigo}: {erro.mensagem}"
+    """Mensagem acentuada para a tela; mantém o código para depurar.
+
+    O backend continua em ASCII (regra do projeto para .asm). Esta tabela
+    converte o código do protocolo na frase exibida ao usuário.
+    """
+    base = MENSAGENS_DE_ERRO.get(erro.codigo)
+    if base is None:
+        return erro.mensagem
+    return f"{base} (código {erro.codigo})"
 
 
 class Tela(ttk.Frame):
@@ -127,10 +146,10 @@ class TelaDeLogin(TelaDeFormulario):
         atalhos = ttk.Frame(self.rodape, style="TFrame")
         atalhos.pack(fill="x", pady=(8, 0))
         botao(atalhos, "Testar backend", self.testar_backend, "Link.TButton").pack(side="left")
-        botao(atalhos, "Previa da conta", self.previa_conta, "Link.TButton").pack(
+        botao(atalhos, "Prévia da conta", self.previa_conta, "Link.TButton").pack(
             side="left", padx=(12, 0)
         )
-        botao(atalhos, "Previa do admin", self.previa_admin, "Link.TButton").pack(
+        botao(atalhos, "Prévia do admin", self.previa_admin, "Link.TButton").pack(
             side="left", padx=(12, 0)
         )
         botao(atalhos, "Sair", self.aplicativo.destroy, "Link.TButton").pack(side="right")
@@ -154,7 +173,7 @@ class TelaDeLogin(TelaDeFormulario):
         try:
             resultado = self.chamar_banco(ponte.montar_comando("LOGIN", nome, senha))
         except ponte.ErroDaPonte as erro:
-            self.mostrar_mensagem(f"Nao foi possivel entrar - {erro_texto(erro)}", "erro")
+            self.mostrar_mensagem(f"Não foi possível entrar ({erro_texto(erro)})", "erro")
             return
 
         numero = ponte.para_inteiro(resultado.campo(1), 0)
@@ -165,7 +184,7 @@ class TelaDeLogin(TelaDeFormulario):
         try:
             resultado = self.chamar_banco("INFO")
         except ponte.ErroDaPonte as erro:
-            self.mostrar_mensagem(f"Backend nao respondeu - {erro_texto(erro)}", "erro")
+            self.mostrar_mensagem(f"Backend não respondeu ({erro_texto(erro)})", "erro")
             return
         self.mostrar_mensagem(f"Backend respondeu: {resultado.bruto}", "ok")
 
@@ -186,13 +205,13 @@ class TelaDeCadastro(TelaDeFormulario):
             mestre,
             aplicativo,
             "Criar conta",
-            "Nome, CPF e senha. A senha pode ser numerica ou texto.",
+            "Nome, CPF e senha. A senha pode ser numérica ou texto.",
         )
 
     def construir(self):
         super().construir()
         self.campo("nome", "Nome")
-        self.campo("cpf", "CPF (somente numeros)")
+        self.campo("cpf", "CPF (somente números)")
         self.campo("senha", "Senha", segredo=True)
 
         botao(self.cartao, "Cadastrar", self.cadastrar, "Primario.TButton").pack(
@@ -215,18 +234,18 @@ class TelaDeCadastro(TelaDeFormulario):
             self.mostrar_mensagem("Preencha nome, CPF e senha.", "aviso")
             return
         if len(cpf) != 11:
-            self.mostrar_mensagem("O CPF deve ter 11 digitos.", "aviso")
+            self.mostrar_mensagem("O CPF deve ter 11 dígitos.", "aviso")
             return
 
         try:
             resultado = self.chamar_banco(ponte.montar_comando("CAD", nome, senha, cpf))
         except ponte.ErroDaPonte as erro:
-            self.mostrar_mensagem(f"Nao foi possivel cadastrar - {erro_texto(erro)}", "erro")
+            self.mostrar_mensagem(f"Não foi possível cadastrar ({erro_texto(erro)})", "erro")
             return
 
         numero = resultado.campo(1, "?")
         self.limpar_campos()
-        self.mostrar_mensagem(f"Conta {numero} criada. Agora faca login.", "ok")
+        self.mostrar_mensagem(f"Conta {numero} criada. Agora faça login.", "ok")
 
     def ir_para_login(self):
         self.aplicativo.mostrar(TelaDeLogin)
@@ -253,7 +272,7 @@ class TelaDeArea(Tela):
         faixa.pack(fill="x", pady=(0, 10))
         ttk.Label(
             faixa,
-            text="Previa com dados ficticios. Este comando ainda nao existe no backend.",
+            text="Prévia com dados fictícios. Este comando ainda não existe no backend.",
             style="Aviso.TLabel",
             wraplength=460,
             justify="left",
@@ -296,9 +315,9 @@ class TelaPrincipal(TelaDeArea):
         acoes = (
             ("Pix", "Etapa 4"),
             ("Caixinha Turbo", "Etapa 4"),
-            ("Cartao", "Etapa 4"),
+            ("Cartão", "Etapa 4"),
             ("Recarga", "Etapa 4"),
-            ("Emprestimo", "Etapa 5"),
+            ("Empréstimo", "Etapa 5"),
             ("Extrato", "Etapa 5"),
         )
         for indice, (rotulo, etapa) in enumerate(acoes):
@@ -327,7 +346,7 @@ class TelaPrincipal(TelaDeArea):
             )
         except ponte.ErroDaPonte as erro:
             self.mostrar_mensagem(
-                f"Nao foi possivel carregar a conta - {erro_texto(erro)}", "erro"
+                f"Não foi possível carregar a conta ({erro_texto(erro)})", "erro"
             )
             return
 
@@ -341,7 +360,7 @@ class TelaPrincipal(TelaDeArea):
 
     def recurso_pendente(self, rotulo: str, etapa: str):
         self.mostrar_mensagem(
-            f"{rotulo} entra na {etapa}. O backend ainda nao tem esse comando.", "aviso"
+            f"{rotulo} entra na {etapa}. O backend ainda não tem esse comando.", "aviso"
         )
 
     def sair(self):
@@ -351,7 +370,7 @@ class TelaPrincipal(TelaDeArea):
 class TelaDeAdministrador(TelaDeArea):
     def __init__(self, mestre, aplicativo, previa: bool = False):
         self.previa = previa
-        super().__init__(mestre, aplicativo, "Administracao")
+        super().__init__(mestre, aplicativo, "Administração")
 
     def construir(self):
         super().construir()
@@ -404,7 +423,7 @@ class TelaDeAdministrador(TelaDeArea):
         try:
             resultado = self.chamar_banco("LISTAR")
         except ponte.ErroDaPonte as erro:
-            self.mostrar_mensagem(f"LISTAR indisponivel - {erro_texto(erro)}", "erro")
+            self.mostrar_mensagem(f"LISTAR indisponível ({erro_texto(erro)})", "erro")
             return
 
         dados = resultado.campos[1:]
@@ -415,7 +434,9 @@ class TelaDeAdministrador(TelaDeArea):
                 "end",
                 values=(numero, nome, ponte.formatar_dinheiro(ponte.para_inteiro(saldo))),
             )
-        self.mostrar_mensagem(f"{len(dados) // 3} conta(s) listada(s).", "ok")
+        total = len(dados) // 3
+        rotulo = "conta listada" if total == 1 else "contas listadas"
+        self.mostrar_mensagem(f"{total} {rotulo}.", "ok")
 
     def voltar(self):
         self.aplicativo.mostrar(TelaDeLogin)
