@@ -13,10 +13,22 @@ $ErrorActionPreference = "Stop"
 
 $raiz       = Split-Path -Parent $PSScriptRoot
 $jar        = Join-Path $raiz "Mars4_5.jar"
-$asm        = Join-Path $raiz "backend\banco.asm"
 $pastaDados = Join-Path $raiz "dados"
 $entrada    = Join-Path $pastaDados "entrada.txt"
 $saida      = Join-Path $pastaDados "saida.txt"
+
+# Modulos do backend, na ordem de montagem (banco.asm primeiro).
+$arquivos = @(
+    "backend\banco.asm",
+    "backend\arquivo.asm",
+    "backend\texto.asm",
+    "backend\resposta.asm",
+    "backend\conta.asm",
+    "backend\extrato.asm",
+    "backend\operacoes_conta.asm",
+    "backend\operacoes_financeiras.asm",
+    "backend\operacoes_emprestimo.asm"
+) | ForEach-Object { Join-Path $raiz $_ }
 
 New-Item -ItemType Directory -Force -Path $pastaDados | Out-Null
 
@@ -29,7 +41,7 @@ if (Test-Path $saida) { Remove-Item $saida -Force }
 
 Push-Location $raiz
 try {
-    java -jar $jar nc $asm | Out-Null
+    java -jar $jar nc $arquivos | Out-Null
 } finally {
     Pop-Location
 }
