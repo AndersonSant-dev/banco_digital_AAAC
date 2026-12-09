@@ -51,4 +51,4 @@ if (-not (Test-Path $saida)) {
     exit 1
 }
 
-Get-Content $saida -Raw
+Get-Content $saida -Raw -Encoding UTF8

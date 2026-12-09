@@ -52,14 +52,14 @@ foreach ($caso in $pastas) {
     }
 
     $obtido = if (Test-Path $saida) {
-        (Get-Content $saida -Raw).Trim()
+        (Get-Content $saida -Raw -Encoding UTF8).Trim()
     } else {
         "<sem resposta>"
     }
 
-    $alvo = (Get-Content $arquivoEsperado -Raw).Trim()
+    $alvo = (Get-Content $arquivoEsperado -Raw -Encoding UTF8).Trim()
 
-    if ($obtido -eq $alvo) {
+    if ($obtido -ceq $alvo) {
         Write-Host "OK    $($caso.Name)" -ForegroundColor Green
     } else {
         Write-Host "FALHA $($caso.Name)" -ForegroundColor Red

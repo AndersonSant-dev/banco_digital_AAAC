@@ -73,6 +73,16 @@ class TestProtocolo(unittest.TestCase):
         self.assertEqual(ponte.montar_comando("CAD", "Ana", "1234", "000"), "CAD|Ana|1234|000")
         self.assertEqual(ponte.montar_comando("INFO"), "INFO")
 
+    def test_montar_comando_com_acento(self):
+        comando = ponte.montar_comando("CAD", "João da Silva", "1234", "000")
+        self.assertEqual(comando, "CAD|João da Silva|1234|000")
+        # o separador continua sendo so o pipe, mesmo com acento no nome
+        self.assertEqual(comando.count("|"), 3)
+
+    def test_interpretar_resposta_com_acento(self):
+        resultado = ponte.interpretar_resposta("OK|João da Silva|1234")
+        self.assertEqual(resultado.campo(1), "João da Silva")
+
     def test_montar_comando_recusa_separador(self):
         with self.assertRaises(ponte.ErroDaPonte):
             ponte.montar_comando("CAD", "Ana|Paula")
@@ -142,6 +152,16 @@ class TestIntegracao(unittest.TestCase):
         with self.assertRaises(ponte.ErroDaPonte) as contexto:
             ponte.executar_operacao("   ")
         self.assertEqual(contexto.exception.codigo, 6)
+
+    def test_acento_no_backend(self):
+        """O acento chega ao MARS em UTF-8, sem BOM, e nao quebra a leitura."""
+        with self.assertRaises(ponte.ErroDaPonte) as contexto:
+            ponte.executar_operacao("CAD|João da Silva|1234|00000000000")
+        self.assertEqual(contexto.exception.codigo, 5)
+
+        gravado = ponte.ARQUIVO_ENTRADA.read_bytes()
+        self.assertFalse(gravado.startswith(b"\xef\xbb\xbf"))
+        self.assertIn("João da Silva".encode("utf-8"), gravado)
 
 
 if __name__ == "__main__":
