@@ -34,16 +34,18 @@ git add arquivo
 git commit -m "feat: descreve o que fez"
 ```
 
-| Prefixo | Uso |
-|---|---|
-| `feat:` | funcionalidade nova |
-| `fix:` | correção |
-| `docs:` | documentação |
-| `test:` | testes |
-| `chore:` | configuração |
-| `refactor:` | reorganização |
-| `style:` | formatação |
-| `perf:` | desempenho |
+| Prefixo | Quando usar | Exemplo |
+|---|---|---|
+| `feat` | nova funcionalidade | `feat: adiciona tela de login` |
+| `fix` | correção de bug | `fix: corrige leitura de valor negativo` |
+| `docs` | documentação | `docs: define protocolo backend/frontend` |
+| `test` | testes | `test: valida integração Tkinter + MIPS` |
+| `refactor` | reorganiza sem mudar comportamento | `refactor: extrai parser para função separada` |
+| `style` | formatação, sem mudar lógica | `style: ajusta indentação do main.asm` |
+| `chore` | manutenção, configuração | `chore: adiciona .gitignore` |
+| `perf` | desempenho | `perf: reduz chamadas ao MARS` |
+| `build` | build e dependências | `build: adiciona Makefile do backend` |
+| `revert` | desfaz um commit anterior | `revert: desfaz commit abc123` |
 
 Verbo no imperativo, minúscula depois dos dois-pontos, sem ponto final.
 

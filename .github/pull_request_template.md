@@ -8,8 +8,12 @@
 - [ ] `fix` — correção de bug
 - [ ] `docs` — documentação
 - [ ] `test` — testes
-- [ ] `chore` — configuração/estrutura
 - [ ] `refactor` — reorganização sem mudar comportamento
+- [ ] `style` — formatação, sem mudar lógica
+- [ ] `chore` — manutenção, configuração
+- [ ] `perf` — desempenho
+- [ ] `build` — build e dependências
+- [ ] `revert` — desfaz um commit anterior
 
 ## Checklist
 
