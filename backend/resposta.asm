@@ -41,7 +41,7 @@
 #   - nao decide o conteudo (isso e operacoes_*.asm)
 #
 # Situacao atual:
-#   as respostas provisorias de banco.asm sao strings prontas
+#   as respostas provisorias de principal.asm sao strings prontas
 #   (resp_info, resp_erro_cmd...). Devem ser substituidas por chamadas
 #   a este modulo quando o despacho de verdade existir.
 #

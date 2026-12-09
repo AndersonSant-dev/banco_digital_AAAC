@@ -1,5 +1,5 @@
 # ============================================================
-# banco.asm - backend do Banco Digital AAAC
+# principal.asm - backend do Banco Digital AAAC
 # Alvo: MIPS 32 bits, MARS 4.5
 #
 # Fluxo de uma operacao:
@@ -19,7 +19,7 @@
 #
 # Modulos do backend (cada um descreve o proprio contrato):
 #
-#   banco.asm                    entrada, listas e despacho   <- este arquivo
+#   principal.asm                entrada, listas e despacho   <- este arquivo
 #   arquivo.asm                  abrir/ler/gravar/anexar arquivos
 #   texto.asm                    medir, comparar, separar campos, converter
 #   resposta.asm                 monta OK|... e ERRO|codigo|mensagem

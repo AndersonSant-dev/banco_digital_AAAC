@@ -40,7 +40,7 @@
 #
 # Situacao atual:
 #   a leitura de entrada.txt e a escrita de saida.txt existem embutidas em
-#   banco.asm (ler_comando e gravar_resposta). Devem migrar para ca na
+#   principal.asm (ler_comando e gravar_resposta). Devem migrar para ca na
 #   Etapa 2, junto com contas.txt e extrato.txt.
 #
 # Ordem sugerida:

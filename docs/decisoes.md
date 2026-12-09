@@ -16,6 +16,7 @@ decisão for tomada ou revista.
 | 08-12-2026 | `dados/` fora do Git | são arquivos de execução, não código |
 | 08-12-2026 | Erros com código numérico | permite a interface tratar cada caso sem comparar texto |
 | 09-12-2026 | Separador pipe (`\|`) — **definitivo** | `;` pode aparecer em nome ou descrição digitados pelo usuário e quebrar a leitura; o pipe não aparece em texto livre |
+| 09-12-2026 | Arquivo principal: `principal.asm` | espelha `frontend/principal.py` e segue o padrão dos demais módulos, nomeados por responsabilidade |
 
 ## Decisões em aberto
 

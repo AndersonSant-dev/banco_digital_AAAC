@@ -17,9 +17,9 @@ $pastaDados = Join-Path $raiz "dados"
 $entrada    = Join-Path $pastaDados "entrada.txt"
 $saida      = Join-Path $pastaDados "saida.txt"
 
-# Modulos do backend, na ordem de montagem (banco.asm primeiro).
+# Modulos do backend, na ordem de montagem (principal.asm primeiro).
 $arquivos = @(
-    "backend\banco.asm",
+    "backend\principal.asm",
     "backend\arquivo.asm",
     "backend\texto.asm",
     "backend\resposta.asm",

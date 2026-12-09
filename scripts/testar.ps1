@@ -8,9 +8,9 @@ $jar        = Join-Path $raiz "Mars4_5.jar"
 $pastaDados = Join-Path $raiz "dados"
 $casos      = Join-Path $raiz "testes\casos"
 
-# Modulos do backend, na ordem de montagem (banco.asm primeiro).
+# Modulos do backend, na ordem de montagem (principal.asm primeiro).
 $arquivos = @(
-    "backend\banco.asm",
+    "backend\principal.asm",
     "backend\arquivo.asm",
     "backend\texto.asm",
     "backend\resposta.asm",

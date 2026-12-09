@@ -11,7 +11,7 @@
 #   tamanho_string
 #     entrada: $a0 = endereco
 #     saida:   $v0 = quantidade de bytes ate o '\0'
-#     nota:    hoje existe em banco.asm; deve migrar para ca
+#     nota:    hoje existe em principal.asm; deve migrar para ca
 #
 #   comparar_string
 #     entrada: $a0, $a1 = duas strings terminadas em '\0'
@@ -43,7 +43,7 @@
 #
 # Nao faz:
 #   - nao le nem grava arquivo (isso e arquivo.asm)
-#   - nao decide se um comando existe (isso e banco.asm)
+#   - nao decide se um comando existe (isso e principal.asm)
 #
 # Ordem sugerida:
 #   1. tamanho_string   2. comparar   3. converter inteiro<->texto

@@ -8,7 +8,7 @@ Como e em que ordem o sistema será construído. O **o quê** está em
 ```
 banco-digital-aaac/
 ├─ backend/
-│  ├─ banco.asm
+│  ├─ principal.asm
 │  ├─ arquivo.asm
 │  ├─ texto.asm
 │  ├─ resposta.asm
@@ -39,11 +39,11 @@ banco-digital-aaac/
 ## Módulos do backend
 
 Cada arquivo tem um contrato escrito no próprio cabeçalho. Só
-`banco.asm` está implementado; os outros são especificação.
+`principal.asm` está implementado; os outros são especificação.
 
 | Arquivo | Responsabilidade |
 |---|---|
-| `banco.asm` | entrada, `main`, despacho dos comandos |
+| `principal.asm` | entrada, `main`, despacho dos comandos |
 | `arquivo.asm` | abrir, ler, gravar e anexar arquivos |
 | `texto.asm` | medir, comparar, separar campos, converter texto↔inteiro |
 | `resposta.asm` | montar `OK\|...` e `ERRO\|codigo\|mensagem` |
@@ -56,10 +56,10 @@ Cada arquivo tem um contrato escrito no próprio cabeçalho. Só
 O MARS monta todos como um programa único:
 
 ```powershell
-java -jar Mars4_5.jar nc backend/banco.asm backend/arquivo.asm ...
+java -jar Mars4_5.jar nc backend/principal.asm backend/arquivo.asm ...
 ```
 
-`banco.asm` vem primeiro porque define `main` e faz os `.include`.
+`principal.asm` vem primeiro porque define `main` e faz os `.include`.
 Os scripts já passam a lista completa.
 
 ## Convenções do projeto
@@ -136,7 +136,7 @@ iniciar_resposta
 
 ### Etapa 1 — Fundação do backend em Assembly
 
-Montar `banco.asm` do zero: seção de dados, leitura de `entrada.txt`, separação
+Montar `principal.asm` do zero: seção de dados, leitura de `entrada.txt`, separação
 de campos por `|`, tabela de despacho, buffer de resposta, conversão
 texto↔inteiro e saída padrão `OK`/`ERRO`.
 

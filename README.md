@@ -15,7 +15,7 @@ A interface não chama o Assembly diretamente. A comunicação é feita por arqu
 
 1. `frontend/ponte.py` grava o comando em `dados/entrada.txt`
 2. executa o MARS sem abrir janela
-3. `backend/banco.asm` lê o comando, processa e grava `dados/saida.txt`
+3. `backend/principal.asm` lê o comando, processa e grava `dados/saida.txt`
 4. `ponte.py` lê a resposta e a tela é atualizada
 
 O contrato entre as duas partes está em [`docs/protocolo.md`](docs/protocolo.md).
@@ -25,7 +25,7 @@ O contrato entre as duas partes está em [`docs/protocolo.md`](docs/protocolo.md
 ```
 banco-digital-aaac/
 ├── backend/            backend em Assembly MIPS
-│   ├── banco.asm       entrada e despacho dos comandos
+│   ├── principal.asm   entrada e despacho dos comandos
 │   ├── *.asm           modulos (contratos por enquanto)
 │   └── include/        constantes e macros (.inc)
 ├── frontend/           interface em Python/Tkinter
