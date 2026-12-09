@@ -16,6 +16,25 @@
 #   - leitura e escrita de arquivo: pronto
 #   - despacho: provisorio, so reconhece INFO (comparacao exata)
 #   - proximo passo (Etapa 1): separar campos por '|' e tabela de despacho
+#
+# Modulos do backend (cada um descreve o proprio contrato):
+#
+#   banco.asm                    entrada, listas e despacho   <- este arquivo
+#   arquivo.asm                  abrir/ler/gravar/anexar arquivos
+#   texto.asm                    medir, comparar, separar campos, converter
+#   resposta.asm                 monta OK|... e ERRO|codigo|mensagem
+#   conta.asm                    procurar, carregar e salvar conta
+#   extrato.asm                  registrar e ler movimentacoes
+#   operacoes_conta.asm          CAD, LOGIN, INFO, DEPOSITO, LISTAR
+#   operacoes_financeiras.asm    GUARDAR, RESGATAR, QR, CHAVE, COMPRA,
+#                                FATURA, RECARGA
+#   operacoes_emprestimo.asm     EMPPEGAR, EMPPAGAR, EMPRENEG
+#
+# Apenas este arquivo esta implementado. Os demais sao contratos
+# (somente comentarios) e entram no build sem alterar o comportamento.
+# Constantes e macros de include/ valem para todos, porque o MARS monta
+# os arquivos como um programa unico. Ordem de montagem: este arquivo
+# primeiro (define main e faz os .include).
 # ============================================================
 
 .include "include/constantes.inc"
