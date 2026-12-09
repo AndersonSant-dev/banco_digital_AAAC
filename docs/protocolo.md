@@ -36,7 +36,9 @@ Regras:
 - fim de linha: `\n`
 - **dinheiro sempre em centavos, inteiro** — `R$ 12,34` vira `1234`
 - o `|` é reservado: não pode aparecer dentro de um campo
-- texto em ASCII, sem acento
+- texto em **UTF-8**: acentos são aceitos em nomes e descrições
+- limites de campo são em **bytes** — um caractere acentuado ocupa 2
+- o `|` (0x7C) nunca aparece dentro de um caractere UTF-8, então não colide com acento
 
 ## Comandos
 

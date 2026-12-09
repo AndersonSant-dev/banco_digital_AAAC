@@ -9,11 +9,11 @@ Branch de estrutura, ainda não mesclada na `main`. O que existe hoje:
 | Parte | Estado |
 |---|---|
 | Backend: ler `entrada.txt`, despachar `INFO`, gravar `saida.txt` | ✅ funciona no MARS |
-| Testes automatizados do backend | ✅ 2 casos |
+| Testes automatizados do backend | ✅ 3 casos |
 | Contratos dos demais módulos (`backend/*.asm`) | 📄 documentados, ainda sem código |
 | `contas.txt` e `extrato.txt` | ⏳ Etapa 2 |
 | Interface Tkinter (`frontend/`) | ✅ Etapa 3 base — login, cadastro, conta e admin |
-| Testes da ponte em Python | ✅ 17 testes, 3 deles contra o MARS |
+| Testes da ponte em Python | ✅ 20 testes, 4 deles contra o MARS |
 
 Consequência prática: `rodar.ps1` abre a janela e o botão **Testar backend**
 prova a comunicação com o MARS. Como o backend ainda só implementa `INFO`,
@@ -38,6 +38,11 @@ A interface não chama o Assembly diretamente. A comunicação é feita por arqu
 4. `ponte.py` lê a resposta e a tela é atualizada
 
 O contrato entre as duas partes está em [`docs/protocolo.md`](docs/protocolo.md).
+
+A interface é toda em português e **aceita acentos** nos nomes digitados. O
+texto trafega em UTF-8 sem BOM e volta para a tela sem conversão, então
+`João da Silva` chega ao backend e retorna igual. Os `.asm` continuam em ASCII:
+acentos aparecem apenas nos dados, nunca no código do protocolo.
 
 ## Estrutura
 

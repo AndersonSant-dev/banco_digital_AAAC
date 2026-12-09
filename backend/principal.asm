@@ -115,6 +115,10 @@ ler_terminar:
 
     # remove \n, \r e espacos do fim: o arquivo pode ter sido
     # gravado no Windows (CRLF) ou no macOS/Linux (LF)
+    #
+    # so estes tres bytes sao removidos (10, 13, 32). Bytes de
+    # UTF-8 sao >= 128, entao acento no fim do texto nunca e
+    # cortado por engano.
 ler_limpar:
     beqz $s1, ler_fim
     addiu $t1, $t0, -1

@@ -65,6 +65,7 @@ Os scripts já passam a lista completa.
 ## Convenções do projeto
 
 - **separador de campos:** `|` (pipe)
+- **codificação:** UTF-8 sem BOM; acentos permitidos no texto digitado
 - **dinheiro:** sempre em centavos, inteiro (ex.: `R$ 12,34` = `1234`)
 - **pastas:** `backend/` para Assembly, `frontend/` para Python/Tkinter
 - **arquivos de troca:** `dados/entrada.txt` (Python grava, MIPS lê) e `dados/saida.txt` (MIPS grava, Python lê)

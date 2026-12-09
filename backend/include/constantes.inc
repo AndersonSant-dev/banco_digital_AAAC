@@ -29,6 +29,7 @@
 .eqv FIM_LINHA,       10        # '\n'
 
 # --- tamanhos de buffer ---
+# Em bytes. Um caractere acentuado (UTF-8) ocupa 2 bytes.
 .eqv TAM_BUFFER,      4096
 .eqv TAM_NOME,        64
 .eqv TAM_CPF,         12

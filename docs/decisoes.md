@@ -20,6 +20,8 @@ decisão for tomada ou revista.
 | 09-12-2026 | Interface Tkinter implementada já na branch de estrutura | deixa a janela abrindo e prova a comunicação com o MARS antes da Etapa 2 |
 | 09-12-2026 | Prévia com dados fictícios nas telas de conta e admin | permite revisar o layout enquanto `CAD`, `LOGIN` e `LISTAR` não existem; a própria tela avisa que os dados são exemplo |
 | 09-12-2026 | `converter_dinheiro` aceita vírgula ou ponto | quem digita pode usar `12,34` ou `12.34`; três dígitos depois do ponto são lidos como milhar |
+| 09-12-2026 | Texto em UTF-8, com acentos | nomes brasileiros precisam de acento; o `\|` (0x7C) não colide com UTF-8 e o backend só compara comandos ASCII |
+| 09-12-2026 | Mensagens de erro acentuadas na interface | o `.asm` continua em ASCII; `telas.py` traduz o código do protocolo para a frase exibida |
 
 ## Decisões em aberto
 

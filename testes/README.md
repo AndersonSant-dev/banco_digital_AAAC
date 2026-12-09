@@ -47,6 +47,7 @@ Para cada caso, o script:
 |---|---|
 | `info_ok` | comando válido responde `OK\|1\|0` |
 | `comando_desconhecido` | comando inválido responde `ERRO\|5\|...` |
+| `acento_na_entrada` | `CAD\|João da Silva\|...` chega em UTF-8 e é tratado como comando desconhecido (`ERRO\|5`) |
 
 Ao implementar uma operação nova, crie o caso de sucesso **e** pelo menos um de
 erro. É o que prova que a validação existe.
@@ -59,7 +60,7 @@ erro. É o que prova que a validação existe.
 |---|---|
 | `TestDinheiro` | `formatar_dinheiro`, `converter_dinheiro` e ida-e-volta |
 | `TestProtocolo` | `montar_comando`, `interpretar_resposta`, erros e campos reservados |
-| `TestIntegracao` | `INFO`, comando desconhecido e comando vazio **executando o MARS de verdade** |
+| `TestIntegracao` | `INFO`, comando desconhecido, comando vazio e acento no texto **executando o MARS de verdade** |
 
 Rodar só eles:
 
