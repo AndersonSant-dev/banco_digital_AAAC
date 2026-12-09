@@ -30,12 +30,12 @@ banco-digital-aaac/
 
 ## Convenções do projeto
 
-- **separador de campos:** `;` (ponto e vírgula)
+- **separador de campos:** `|` (pipe)
 - **dinheiro:** sempre em centavos, inteiro (ex.: `R$ 12,34` = `1234`)
 - **pastas:** `backend/` para Assembly, `frontend/` para Python/Tkinter
 - **arquivos de troca:** `dados/entrada.txt` (Python grava, MIPS lê) e `dados/saida.txt` (MIPS grava, Python lê)
-- **resposta de sucesso:** `OK;campo1;campo2`
-- **resposta de erro:** `ERRO;codigo;mensagem`
+- **resposta de sucesso:** `OK|campo1|campo2`
+- **resposta de erro:** `ERRO|codigo|mensagem`
 - **execução:** sempre a partir da raiz do projeto (os caminhos de `dados/` são relativos a ela)
 
 ## Arquivos
@@ -103,7 +103,7 @@ iniciar_resposta
 ### Etapa 1 — Fundação do backend em Assembly
 
 Montar `banco.asm` do zero: seção de dados, leitura de `entrada.txt`, separação
-de campos por `;`, tabela de despacho, buffer de resposta, conversão
+de campos por `|`, tabela de despacho, buffer de resposta, conversão
 texto↔inteiro e saída padrão `OK`/`ERRO`.
 
 **Aprendizado:** syscalls de arquivo do MARS, layout de memória, ponteiros,

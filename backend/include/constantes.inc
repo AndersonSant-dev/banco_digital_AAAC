@@ -25,7 +25,7 @@
 .eqv ABRIR_ANEXAR,    9
 
 # --- protocolo (ver docs/protocolo.md) ---
-.eqv SEPARADOR,       59        # ';'
+.eqv SEPARADOR,       124       # '|'
 .eqv FIM_LINHA,       10        # '\n'
 
 # --- tamanhos de buffer ---

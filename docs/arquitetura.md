@@ -35,7 +35,7 @@ arquivo é o caminho mais simples e confiável, e já foi validado na prática:
 
 - o MARS executa sem abrir janela (`java -jar Mars4_5.jar nc backend/banco.asm`)
 - o programa em MIPS lê e grava arquivos (syscalls 13 a 16)
-- o tratamento de erro chega até a interface (`ERRO;codigo;mensagem`)
+- o tratamento de erro chega até a interface (`ERRO|codigo|mensagem`)
 - `.include` funciona e é resolvido relativo ao arquivo
 
 ## Fluxo de uma operação

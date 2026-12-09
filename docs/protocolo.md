@@ -10,57 +10,57 @@ diretamente. Eles conversam por dois arquivos de texto.
 
 ## Formato
 
-Uma linha, com campos separados por `;`.
+Uma linha, com campos separados por `|`.
 
 Requisição:
 
 ```
-COMANDO;arg1;arg2;...
+COMANDO|arg1|arg2|...
 ```
 
 Resposta de sucesso:
 
 ```
-OK;dado1;dado2;...
+OK|dado1|dado2|...
 ```
 
 Resposta de erro:
 
 ```
-ERRO;codigo;mensagem
+ERRO|codigo|mensagem
 ```
 
 Regras:
 
-- separador: `;` (definido em `backend/include/constantes.inc` como `SEPARADOR`)
+- separador: `|` (definido em `backend/include/constantes.inc` como `SEPARADOR`)
 - fim de linha: `\n`
 - **dinheiro sempre em centavos, inteiro** — `R$ 12,34` vira `1234`
-- o `;` é reservado: não pode aparecer dentro de um campo
+- o `|` é reservado: não pode aparecer dentro de um campo
 - texto em ASCII, sem acento
 
 ## Comandos
 
 ### Já aceitos pelo esqueleto
 
-- `INFO` — sem argumentos → `OK;1;0` (provisório)
+- `INFO` — sem argumentos → `OK|1|0` (provisório)
 
 ### Previstos no plano do grupo
 
-- `CAD` — `nome;senha;cpf` → `OK;numero_conta`
-- `LOGIN` — `nome;senha` → `OK;numero_conta`
-- `INFO` — `numero` → `OK;nome;saldo`
-- `DEPOSITO` — `numero;valor` → `OK;novo_saldo`
-- `GUARDAR` — `numero;valor` → `OK;novo_saldo`
-- `RESGATAR` — `numero;valor` → `OK;novo_saldo`
-- `QR` — `numero;valor;chave` → `OK;novo_saldo`
-- `CHAVE` — `numero;chave` → `OK`
-- `COMPRA` — `numero;valor` → `OK;novo_saldo`
-- `FATURA` — `numero` → `OK;valor_fatura`
-- `RECARGA` — `numero;operadora;telefone;valor` → `OK;novo_saldo`
-- `EMPPEGAR` — `numero;valor` → `OK;novo_saldo`
-- `EMPPAGAR` — `numero;valor` → `OK;novo_saldo`
-- `EMPRENEG` — `numero` → `OK;novo_valor`
-- `LISTAR` — sem argumentos → `OK;linha1;linha2;...`
+- `CAD` — `nome|senha|cpf` → `OK|numero_conta`
+- `LOGIN` — `nome|senha` → `OK|numero_conta`
+- `INFO` — `numero` → `OK|nome|saldo`
+- `DEPOSITO` — `numero|valor` → `OK|novo_saldo`
+- `GUARDAR` — `numero|valor` → `OK|novo_saldo`
+- `RESGATAR` — `numero|valor` → `OK|novo_saldo`
+- `QR` — `numero|valor|chave` → `OK|novo_saldo`
+- `CHAVE` — `numero|chave` → `OK`
+- `COMPRA` — `numero|valor` → `OK|novo_saldo`
+- `FATURA` — `numero` → `OK|valor_fatura`
+- `RECARGA` — `numero|operadora|telefone|valor` → `OK|novo_saldo`
+- `EMPPEGAR` — `numero|valor` → `OK|novo_saldo`
+- `EMPPAGAR` — `numero|valor` → `OK|novo_saldo`
+- `EMPRENEG` — `numero` → `OK|novo_valor`
+- `LISTAR` — sem argumentos → `OK|linha1|linha2|...`
 
 ## Códigos de erro
 
@@ -79,13 +79,13 @@ Regras:
 `dados/entrada.txt`:
 
 ```
-LOGIN;ana;1234
+LOGIN|ana|1234
 ```
 
 `dados/saida.txt`:
 
 ```
-OK;7
+OK|7
 ```
 
 ## Quem valida o quê

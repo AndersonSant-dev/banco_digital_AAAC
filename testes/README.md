@@ -5,7 +5,7 @@ Cada caso fica em `testes/casos/<nome_do_caso>/` com dois arquivos:
 | Arquivo | Conteúdo |
 |---|---|
 | `entrada.txt` | o comando enviado (ex.: `INFO`) |
-| `esperado.txt` | a resposta esperada (ex.: `OK;1;0`) |
+| `esperado.txt` | a resposta esperada (ex.: `OK\|1\|0`) |
 
 ## Como rodar
 
@@ -36,8 +36,8 @@ Para cada caso, o script:
 
 | Caso | Verifica |
 |---|---|
-| `info_ok` | comando válido responde `OK;1;0` |
-| `comando_desconhecido` | comando inválido responde `ERRO;5;...` |
+| `info_ok` | comando válido responde `OK\|1\|0` |
+| `comando_desconhecido` | comando inválido responde `ERRO\|5\|...` |
 
 Ao implementar uma operação nova, crie o caso de sucesso **e** pelo menos um de
 erro. É o que prova que a validação existe.

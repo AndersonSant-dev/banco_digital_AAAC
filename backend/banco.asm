@@ -15,7 +15,7 @@
 # Estado atual: esqueleto.
 #   - leitura e escrita de arquivo: pronto
 #   - despacho: provisorio, so reconhece INFO (comparacao exata)
-#   - proximo passo (Etapa 1): separar campos por ';' e tabela de despacho
+#   - proximo passo (Etapa 1): separar campos por '|' e tabela de despacho
 # ============================================================
 
 .include "include/constantes.inc"
@@ -26,10 +26,10 @@
     arq_saida:       .asciiz "dados/saida.txt"
 
     # respostas provisorias do esqueleto
-    resp_info:       .asciiz "OK;1;0\n"
-    resp_erro_cmd:   .asciiz "ERRO;5;comando desconhecido\n"
-    resp_erro_vazio: .asciiz "ERRO;6;comando vazio\n"
-    resp_erro_arq:   .asciiz "ERRO;1;entrada.txt nao encontrado\n"
+    resp_info:       .asciiz "OK|1|0\n"
+    resp_erro_cmd:   .asciiz "ERRO|5|comando desconhecido\n"
+    resp_erro_vazio: .asciiz "ERRO|6|comando vazio\n"
+    resp_erro_arq:   .asciiz "ERRO|1|entrada.txt nao encontrado\n"
 
     cmd_info:        .asciiz "INFO"
 

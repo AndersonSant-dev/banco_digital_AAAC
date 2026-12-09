@@ -1,1 +1,1 @@
-ERRO;5;comando desconhecido
+ERRO|5|comando desconhecido
