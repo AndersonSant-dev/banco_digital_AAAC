@@ -1,4 +1,4 @@
-# Roda todos os casos de teste do backend.
+# Roda todos os testes: casos do backend no MARS e testes da ponte em Python.
 # Uso (a partir da raiz do projeto): .\scripts\testar.ps1
 
 $ErrorActionPreference = "Stop"
@@ -75,3 +75,30 @@ if ($falhas -gt 0) {
 }
 
 Write-Host "Todos os casos passaram." -ForegroundColor Green
+
+# --------------------------------------------------------------------------
+# Testes da ponte (Python), incluindo a integracao real com o MARS
+# --------------------------------------------------------------------------
+
+Write-Host ""
+Write-Host "Testes do frontend:" -ForegroundColor Cyan
+
+if (-not (Get-Command python -ErrorAction SilentlyContinue)) {
+    Write-Host "Python nao encontrado no PATH; testes da ponte ignorados." -ForegroundColor Yellow
+    exit 0
+}
+
+Push-Location $raiz
+try {
+    python -m unittest discover -s "testes\python" -q
+    $codigoPython = $LASTEXITCODE
+} finally {
+    Pop-Location
+}
+
+if ($codigoPython -ne 0) {
+    Write-Host "Os testes da ponte falharam." -ForegroundColor Red
+    exit 1
+}
+
+Write-Host "Todos os testes passaram." -ForegroundColor Green
