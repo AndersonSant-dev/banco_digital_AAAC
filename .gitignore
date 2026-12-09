@@ -4,7 +4,7 @@ __pycache__/
 .venv/
 venv/
 
-# Dados gerados em tempo de execucao (a pasta e mantida pelo .gitkeep)
+# Dados gerados em tempo de execucao (a pasta e mantida por dados/.gitkeep)
 dados/*
 !dados/.gitkeep
 
