@@ -59,7 +59,8 @@ Verbo no imperativo, minúscula depois dos dois-pontos, sem ponto final.
 git push -u origin feat/nome-curto
 ```
 
-No GitHub Desktop: botão **Publish branch**.
+Passo a passo completo — base do PR quando há branches empilhadas, ordem de
+publicação e como desfazer: [`docs/publicacao.md`](docs/publicacao.md).
 
 ## 6. Abra o Pull Request
 

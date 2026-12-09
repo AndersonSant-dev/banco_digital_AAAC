@@ -134,6 +134,10 @@ iniciar_resposta
 
 ## Etapas
 
+> Situação em 09-12-2026: Etapa 1 em andamento — leitura, escrita e despacho do
+> `INFO` prontos; separação de campos por `|` ainda pendente. Etapas 2 a 5
+> pendentes.
+
 ### Etapa 1 — Fundação do backend em Assembly
 
 Montar `principal.asm` do zero: seção de dados, leitura de `entrada.txt`, separação

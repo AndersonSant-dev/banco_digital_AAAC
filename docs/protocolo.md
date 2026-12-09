@@ -42,13 +42,15 @@ Regras:
 
 ### Já aceitos pelo esqueleto
 
-- `INFO` — sem argumentos → `OK|1|0` (provisório)
+- `INFO` — hoje aceita **sem argumentos** e devolve dados fixos: `OK|1|0`
+  (provisório)
 
 ### Previstos no plano do grupo
 
 - `CAD` — `nome|senha|cpf` → `OK|numero_conta`
 - `LOGIN` — `nome|senha` → `OK|numero_conta`
-- `INFO` — `numero` → `OK|nome|saldo`
+- `INFO` — **alvo final:** `INFO|numero` → `OK|nome|saldo`
+  (substitui a resposta fixa acima quando `conta.asm` existir)
 - `DEPOSITO` — `numero|valor` → `OK|novo_saldo`
 - `GUARDAR` — `numero|valor` → `OK|novo_saldo`
 - `RESGATAR` — `numero|valor` → `OK|novo_saldo`

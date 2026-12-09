@@ -2,12 +2,27 @@
 
 Simulação de banco digital com **backend em Assembly MIPS** (executado no MARS) e **interface em Python/Tkinter**.
 
+## Estado atual
+
+Branch de estrutura, ainda não mesclada na `main`. O que existe hoje:
+
+| Parte | Estado |
+|---|---|
+| Backend: ler `entrada.txt`, despachar `INFO`, gravar `saida.txt` | ✅ funciona no MARS |
+| Testes automatizados do backend | ✅ 2 casos |
+| Contratos dos demais módulos (`backend/*.asm`) | 📄 documentados, ainda sem código |
+| `contas.txt` e `extrato.txt` | ⏳ Etapa 2 |
+| Interface Tkinter (`frontend/`) | ⏳ Etapa 3 — por enquanto só imports |
+
+Consequência prática: **`rodar.ps1` ainda não abre janela**, porque as telas não
+existem. O que roda hoje é o backend, por `executar_banco.ps1` e `testar.ps1`.
+
 ## Integrantes
 
-- Anderson
+- Álida
 - Alysson
-- (preencher)
-- (preencher)
+- Anderson
+- Cauã
 
 ## Como funciona
 
@@ -38,30 +53,36 @@ banco-digital-aaac/
 
 ## Requisitos
 
-- Java (para o MARS)
+- Java 8 ou superior (para o MARS)
 - Python 3.10 ou superior
+- Tkinter: já vem no Windows e no macOS; no Linux, `sudo apt install python3-tk`
+
+O projeto não usa nenhuma biblioteca externa de Python.
 
 ## Como rodar
 
 Sempre a partir da **raiz do projeto**: os caminhos de `dados/` são relativos a ela.
 
-Interface:
-
-```powershell
-.\scripts\rodar.ps1
-```
-
-Backend isolado (para testar um comando):
+Backend isolado (funciona hoje):
 
 ```powershell
 .\scripts\executar_banco.ps1 -Comando "INFO"
 ```
 
-Casos de teste:
+Casos de teste (funciona hoje):
 
 ```powershell
 .\scripts\testar.ps1
 ```
+
+Interface (depois da Etapa 3):
+
+```powershell
+.\scripts\rodar.ps1
+```
+
+> O script `rodar.ps1` já está pronto, mas depende das telas do `frontend/`,
+> que só entram na Etapa 3. Veja **Estado atual**.
 
 ## Documentação
 

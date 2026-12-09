@@ -77,11 +77,8 @@ O **como** e o **quando** ficam em [`plano.md`](plano.md).
   - Senha: `0000`
 - Mostrar todas as contas cadastradas
 
-## Opcional
-
-- Interface gráfica (Tkinter/Swing)
-- Tela ADMIN
-
 ## Observações
 
+- A interface gráfica (Tkinter) é parte obrigatória do projeto, não opcional.
+- A Tela ADMIN está descrita acima e entra na Etapa 5.
 - As telas recarregam na mesma janela a cada chamada de tela ou funcionalidade
