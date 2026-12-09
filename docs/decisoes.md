@@ -6,7 +6,8 @@ decisão for tomada ou revista.
 | Data | Decisão | Motivo |
 |---|---|---|
 | 2026-12-08 | Comunicação por arquivo (`entrada.txt` / `saida.txt`) | o MARS não expõe API para o Python; validado na prática |
-| 2026-12-08 | Separador `\|` (revisto) | testado e validado primeiro; substitui o `;` do plano inicial |
+| 2026-12-08 | Separador `;` (ponto e vírgula) | plano original do grupo e convenção de CSV pt-BR |
+| 2026-12-08 | Separador pipe — **revisto** | protótipo usava pipe; desfeito em favor de `;` por compatibilidade com planilha |
 | 2026-12-08 | Dinheiro em centavos, inteiro | evita erro de ponto flutuante e simplifica o Assembly |
 | 2026-12-08 | MARS executado sem janela (`nc`) | evita uma janela Java piscando na interface |
 | 2026-12-08 | `backend/include/` com `.include` | testado no MARS 4.5; o caminho é relativo ao arquivo |
@@ -19,7 +20,7 @@ decisão for tomada ou revista.
 
 | Tema | O que falta decidir |
 |---|---|
-| Formato de `contas.txt` | largura fixa por campo ou separado por `\|` |
+| Formato de `contas.txt` | largura fixa por campo ou separado por `;` |
 | Formato de `extrato.txt` | uma linha por movimentação (append) |
 | Número da conta | sequencial, CPF ou gerado |
 | Limite do cartão | valor fixo ou proporcional à renda |

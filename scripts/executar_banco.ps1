@@ -2,7 +2,7 @@
 #
 # Uso (a partir da raiz do projeto):
 #     .\scripts\executar_banco.ps1 -Comando "INFO"
-#     .\scripts\executar_banco.ps1 -Comando "CAD|ana|1234|00000000000"
+#     .\scripts\executar_banco.ps1 -Comando "CAD;ana;1234;00000000000"
 
 param(
     [Parameter(Mandatory = $true)]
