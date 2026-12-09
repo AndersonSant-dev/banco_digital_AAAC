@@ -61,9 +61,19 @@ arquivo**:
 
 | Custo | Impacto | Mitigação |
 |---|---|---|
-| ~1 s por operação | a JVM sobe a cada chamada | mostrar "Processando..." na tela |
-| dois cliques rápidos | dois MARS escrevendo os mesmos arquivos | desabilitar o botão durante a chamada |
+| ~1 s por operação | a JVM sobe a cada chamada | cursor de espera em `Aplicativo.chamar_banco` |
+| dois cliques rápidos | dois MARS escrevendo os mesmos arquivos | a chamada é síncrona: a janela não responde até terminar |
 | resposta antiga em `saida.txt` | poderia ler resultado velho | apagar `saida.txt` antes de executar |
+
+## Testes
+
+| Onde | O que cobre | Como roda |
+|---|---|---|
+| `testes/casos/` | comandos completos no MARS, comparados com `esperado.txt` | `.\scripts\testar.ps1` |
+| `testes/python/` | funções puras da ponte e integração real com o MARS | `python -m unittest discover -s testes/python` |
+
+`testar.ps1` roda os dois conjuntos. Os testes de integração se pulam sozinhos
+quando Java ou `Mars4_5.jar` não estão disponíveis.
 
 ## Regras de execução
 

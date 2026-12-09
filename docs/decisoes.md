@@ -17,6 +17,9 @@ decisão for tomada ou revista.
 | 08-12-2026 | Erros com código numérico | permite a interface tratar cada caso sem comparar texto |
 | 09-12-2026 | Separador pipe (`\|`) — **definitivo** | `;` pode aparecer em nome ou descrição digitados pelo usuário e quebrar a leitura; o pipe não aparece em texto livre |
 | 09-12-2026 | Arquivo principal: `principal.asm` | espelha `frontend/principal.py` e segue o padrão dos demais módulos, nomeados por responsabilidade |
+| 09-12-2026 | Interface Tkinter implementada já na branch de estrutura | deixa a janela abrindo e prova a comunicação com o MARS antes da Etapa 2 |
+| 09-12-2026 | Prévia com dados fictícios nas telas de conta e admin | permite revisar o layout enquanto `CAD`, `LOGIN` e `LISTAR` não existem; a própria tela avisa que os dados são exemplo |
+| 09-12-2026 | `converter_dinheiro` aceita vírgula ou ponto | quem digita pode usar `12,34` ou `12.34`; três dígitos depois do ponto são lidos como milhar |
 
 ## Decisões em aberto
 

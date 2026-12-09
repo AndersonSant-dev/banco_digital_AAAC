@@ -12,10 +12,14 @@ Branch de estrutura, ainda não mesclada na `main`. O que existe hoje:
 | Testes automatizados do backend | ✅ 2 casos |
 | Contratos dos demais módulos (`backend/*.asm`) | 📄 documentados, ainda sem código |
 | `contas.txt` e `extrato.txt` | ⏳ Etapa 2 |
-| Interface Tkinter (`frontend/`) | ⏳ Etapa 3 — por enquanto só imports |
+| Interface Tkinter (`frontend/`) | ✅ Etapa 3 base — login, cadastro, conta e admin |
+| Testes da ponte em Python | ✅ 17 testes, 3 deles contra o MARS |
 
-Consequência prática: **`rodar.ps1` ainda não abre janela**, porque as telas não
-existem. O que roda hoje é o backend, por `executar_banco.ps1` e `testar.ps1`.
+Consequência prática: `rodar.ps1` abre a janela e o botão **Testar backend**
+prova a comunicação com o MARS. Como o backend ainda só implementa `INFO`,
+`LOGIN`, `CAD` e as operações financeiras respondem com erro do protocolo. As
+telas de conta e admin têm uma **prévia com dados fictícios**, marcada na
+própria tela, para permitir navegar antes da Etapa 2.
 
 ## Integrantes
 
@@ -46,7 +50,7 @@ banco-digital-aaac/
 ├── frontend/           interface em Python/Tkinter
 ├── dados/              arquivos de execução (não versionados)
 ├── docs/               documentação e decisões
-├── testes/             casos de teste do backend
+├── testes/             casos do backend e testes da ponte
 ├── scripts/            execução e testes automatizados
 └── Mars4_5.jar         simulador
 ```
@@ -69,20 +73,21 @@ Backend isolado (funciona hoje):
 .\scripts\executar_banco.ps1 -Comando "INFO"
 ```
 
-Casos de teste (funciona hoje):
+Casos de teste (backend e ponte):
 
 ```powershell
 .\scripts\testar.ps1
 ```
 
-Interface (depois da Etapa 3):
+Interface:
 
 ```powershell
 .\scripts\rodar.ps1
 ```
 
-> O script `rodar.ps1` já está pronto, mas depende das telas do `frontend/`,
-> que só entram na Etapa 3. Veja **Estado atual**.
+Na tela de login, o botão **Testar backend** executa `INFO` e mostra a resposta
+`OK|1|0`. Os comandos `CAD`, `LOGIN`, `DEPOSITO` e os demais entram nas Etapas
+2, 4 e 5; até lá a interface mostra o erro devolvido pelo próprio backend.
 
 ## Documentação
 

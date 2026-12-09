@@ -81,6 +81,7 @@ Os scripts já passam a lista completa.
 | `frontend/telas.py` | telas |
 | `frontend/tema.py` | cores, fontes e estilos |
 | `backend/*.asm` | backend em Assembly MIPS (ver "Módulos do backend") |
+| `testes/python/` | testes das funções da ponte (inclui integração com o MARS) |
 
 ## Nomes internos
 
@@ -94,6 +95,7 @@ TelaDeLogin
 TelaDeCadastro
 TelaPrincipal
 TelaDeArea
+TelaDeAdministrador
 ErroDaPonte
 Resultado
 Conta
@@ -104,13 +106,20 @@ Conta
 ```
 formatar_dinheiro
 converter_dinheiro
+para_inteiro
+montar_comando
+interpretar_resposta
+verificar_ambiente
 executar_operacao
+chamar_banco
+botao
+erro_texto
 mostrar
 entrar
 sair
 construir
-chamar_banco
 mostrar_mensagem
+aviso_de_previa
 ```
 
 ### Rótulos do Assembly
@@ -135,7 +144,8 @@ iniciar_resposta
 ## Etapas
 
 > Situação em 09-12-2026: Etapa 1 em andamento — leitura, escrita e despacho do
-> `INFO` prontos; separação de campos por `|` ainda pendente. Etapas 2 a 5
+> `INFO` prontos; separação de campos por `|` ainda pendente. Etapa 3 com a base
+> pronta (telas e ponte), faltando ligar os comandos reais. Etapas 2, 4 e 5
 > pendentes.
 
 ### Etapa 1 — Fundação do backend em Assembly
@@ -163,6 +173,10 @@ integridade de linha.
 Criar `tema.py`, `ponte.py`, `principal.py` e as três telas iniciais: login,
 cadastro e painel. Ponte escreve `entrada.txt`, roda o MARS e lê `saida.txt`.
 Troca de Frames na mesma janela.
+
+> **Base pronta:** `tema.py`, `ponte.py`, `principal.py` e `telas.py` já têm
+> login, cadastro, painel e admin, com testes em `testes/python/`. Falta apenas
+> ligar os comandos reais, que dependem da Etapa 2.
 
 **Aprendizado:** estrutura de Frames no Tkinter, ciclo de vida de tela,
 subprocess para o MARS, protocolo por arquivo, formatação de centavos, estado da
