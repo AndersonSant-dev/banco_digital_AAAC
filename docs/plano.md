@@ -9,6 +9,14 @@ Como e em que ordem o sistema será construído. O **o quê** está em
 banco-digital-aaac/
 ├─ backend/
 │  ├─ banco.asm
+│  ├─ arquivo.asm
+│  ├─ texto.asm
+│  ├─ resposta.asm
+│  ├─ conta.asm
+│  ├─ extrato.asm
+│  ├─ operacoes_conta.asm
+│  ├─ operacoes_financeiras.asm
+│  ├─ operacoes_emprestimo.asm
 │  └─ include/
 │     ├─ constantes.inc
 │     └─ macros.inc
@@ -28,6 +36,32 @@ banco-digital-aaac/
    └─ extrato.txt
 ```
 
+## Módulos do backend
+
+Cada arquivo tem um contrato escrito no próprio cabeçalho. Só
+`banco.asm` está implementado; os outros são especificação.
+
+| Arquivo | Responsabilidade |
+|---|---|
+| `banco.asm` | entrada, `main`, despacho dos comandos |
+| `arquivo.asm` | abrir, ler, gravar e anexar arquivos |
+| `texto.asm` | medir, comparar, separar campos, converter texto↔inteiro |
+| `resposta.asm` | montar `OK\|...` e `ERRO\|codigo\|mensagem` |
+| `conta.asm` | procurar, carregar e salvar conta |
+| `extrato.asm` | registrar e ler movimentações |
+| `operacoes_conta.asm` | `CAD`, `LOGIN`, `INFO`, `DEPOSITO`, `LISTAR` |
+| `operacoes_financeiras.asm` | `GUARDAR`, `RESGATAR`, `QR`, `CHAVE`, `COMPRA`, `FATURA`, `RECARGA` |
+| `operacoes_emprestimo.asm` | `EMPPEGAR`, `EMPPAGAR`, `EMPRENEG` |
+
+O MARS monta todos como um programa único:
+
+```powershell
+java -jar Mars4_5.jar nc backend/banco.asm backend/arquivo.asm ...
+```
+
+`banco.asm` vem primeiro porque define `main` e faz os `.include`.
+Os scripts já passam a lista completa.
+
 ## Convenções do projeto
 
 - **separador de campos:** `|` (pipe)
@@ -46,7 +80,7 @@ banco-digital-aaac/
 | `frontend/ponte.py` | comunicação com o MARS |
 | `frontend/telas.py` | telas |
 | `frontend/tema.py` | cores, fontes e estilos |
-| `backend/banco.asm` | backend em Assembly MIPS |
+| `backend/*.asm` | backend em Assembly MIPS (ver "Módulos do backend") |
 
 ## Nomes internos
 

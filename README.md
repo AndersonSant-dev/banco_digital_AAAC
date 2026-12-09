@@ -25,7 +25,8 @@ O contrato entre as duas partes está em [`docs/protocolo.md`](docs/protocolo.md
 ```
 banco-digital-aaac/
 ├── backend/            backend em Assembly MIPS
-│   ├── banco.asm       programa principal
+│   ├── banco.asm       entrada e despacho dos comandos
+│   ├── *.asm           modulos (contratos por enquanto)
 │   └── include/        constantes e macros (.inc)
 ├── frontend/           interface em Python/Tkinter
 ├── dados/              arquivos de execução (não versionados)

@@ -23,7 +23,7 @@
 |---|---|---|---|
 | Telas | `frontend/principal.py`, `frontend/telas.py` | desenhar, coletar dados, navegar | regra de negócio |
 | Ponte | `frontend/ponte.py` | grava comando, executa o MARS, lê resposta | desenhar tela |
-| Backend | `backend/banco.asm` | contas, saldo, persistência, extrato | interface |
+| Backend | `backend/*.asm` | contas, saldo, persistência, extrato | interface |
 
 A separação que mais importa é **ponte × telas**: as telas nunca chamam
 `subprocess`. Se a forma de integração mudar, mexe-se em um arquivo só.
