@@ -9,12 +9,12 @@ publicação só acontece quando alguém roda `git push`.
 ## Situação atual
 
 ```
-* chore/estrutura-pastas   (local, sem upstream)
+* chore/estrutura-pastas   [origin/chore/estrutura-pastas]
   main                    [origin/main]
 ```
 
-A `main` local é idêntica à do GitHub. A branch de estrutura existe **apenas no
-computador** de quem a criou.
+A branch de estrutura foi publicada e o Pull Request está aberto para a `main`.
+A `main` local continua idêntica à do GitHub.
 
 ## Antes de publicar
 
