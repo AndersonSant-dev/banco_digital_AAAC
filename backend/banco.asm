@@ -4,7 +4,7 @@
 #
 # Fluxo de uma operacao:
 #   1. le   dados/entrada.txt
-#   2. separa os campos por '|'
+#   2. descarta \r, \n e espacos do fim
 #   3. despacha para a operacao
 #   4. grava dados/saida.txt
 #
@@ -14,41 +14,53 @@
 #
 # Estado atual: esqueleto.
 #   - leitura e escrita de arquivo: pronto
-#   - despacho: provisorio, so reconhece INFO
-#   - proximo passo (Etapa 1): tabela de despacho de verdade
+#   - despacho: provisorio, so reconhece INFO (comparacao exata)
+#   - proximo passo (Etapa 1): separar campos por '|' e tabela de despacho
 # ============================================================
 
 .include "include/constantes.inc"
 .include "include/macros.inc"
 
 .data
-    arq_entrada:   .asciiz "dados/entrada.txt"
-    arq_saida:     .asciiz "dados/saida.txt"
+    arq_entrada:     .asciiz "dados/entrada.txt"
+    arq_saida:       .asciiz "dados/saida.txt"
 
     # respostas provisorias do esqueleto
-    resp_info:     .asciiz "OK|1|0\n"
-    resp_erro_cmd: .asciiz "ERRO|5|comando desconhecido\n"
-    resp_erro_arq: .asciiz "ERRO|1|entrada.txt nao encontrado\n"
+    resp_info:       .asciiz "OK|1|0\n"
+    resp_erro_cmd:   .asciiz "ERRO|5|comando desconhecido\n"
+    resp_erro_vazio: .asciiz "ERRO|6|comando vazio\n"
+    resp_erro_arq:   .asciiz "ERRO|1|entrada.txt nao encontrado\n"
 
-    cmd_info:      .asciiz "INFO"
+    cmd_info:        .asciiz "INFO"
 
-    buf_entrada:   .space TAM_BUFFER
+    buf_entrada:     .space TAM_BUFFER
 
 .text
+.globl main
 .globl programa_principal
 
 # ------------------------------------------------------------
-# programa_principal - ponto de entrada
+# main - ponto de entrada
+#
+# O MARS comeca a execucao no label global "main". Sem ele,
+# comeca na primeira instrucao de .text, o que quebra se
+# alguem inserir uma funcao antes do ponto de entrada.
+# "programa_principal" e mantido como alias por causa do
+# nome usado em docs/plano.md.
 # ------------------------------------------------------------
+main:
 programa_principal:
-    jal ler_comando           # $s1 = bytes lidos (-1 se falhou)
-    jal despachar_operacao    # $s2 = endereco da resposta
-    jal gravar_resposta
-    jal encerrar_programa
+    jal  ler_comando           # $s1 = bytes uteis (-1 se falhou)
+    jal  despachar_operacao    # $s2 = endereco da resposta
+    jal  gravar_resposta
+    encerrar
 
 # ------------------------------------------------------------
 # ler_comando - abre dados/entrada.txt e le para buf_entrada
-# saida: $s1 = bytes lidos, ou -1 se nao conseguiu abrir
+#
+# saida: $s1 = bytes uteis ja sem \r, \n e espacos no fim
+#              0  = arquivo vazio
+#              -1 = falha ao abrir ou ler
 # ------------------------------------------------------------
 ler_comando:
     li   $v0, SYS_OPEN
@@ -65,15 +77,51 @@ ler_comando:
     li   $a2, TAM_BUFFER
     syscall
     move $s1, $v0
+    bltz $s1, ler_fecha_erro
 
     li   $v0, SYS_CLOSE
     move $a0, $s0
     syscall
 
-    # termina a string com '\0'
+    # reserva 1 byte para o '\0': no maximo TAM_BUFFER-1 bytes
+    li   $t0, TAM_BUFFER
+    addiu $t0, $t0, -1
+    blt  $s1, $t0, ler_terminar
+    move $s1, $t0
+
+ler_terminar:
     la   $t0, buf_entrada
     addu $t0, $t0, $s1
-    sb   $zero, 0($t0)
+    sb   $zero, 0($t0)         # termina a string
+
+    # remove \n, \r e espacos do fim: o arquivo pode ter sido
+    # gravado no Windows (CRLF) ou no macOS/Linux (LF)
+ler_limpar:
+    beqz $s1, ler_fim
+    addiu $t1, $t0, -1
+    lb   $t2, 0($t1)
+    li   $t3, FIM_LINHA
+    beq  $t2, $t3, ler_apagar
+    li   $t3, 13               # '\r'
+    beq  $t2, $t3, ler_apagar
+    li   $t3, 32               # ' '
+    beq  $t2, $t3, ler_apagar
+    j    ler_fim
+
+ler_apagar:
+    sb   $zero, 0($t1)
+    addiu $s1, $s1, -1
+    addiu $t0, $t0, -1
+    j    ler_limpar
+
+ler_fim:
+    jr   $ra
+
+ler_fecha_erro:
+    li   $v0, SYS_CLOSE
+    move $a0, $s0
+    syscall
+    li   $s1, -1
     jr   $ra
 
 ler_falhou:
@@ -82,30 +130,38 @@ ler_falhou:
 
 # ------------------------------------------------------------
 # despachar_operacao - decide qual operacao executar
-# entrada: buf_entrada, $s1
+#
+# entrada: buf_entrada (ja sem \r e \n), $s1
 # saida:   $s2 = endereco da resposta
 #
-# TODO: trocar por tabela de despacho (Etapa 1 do plano)
+# A comparacao exige que o comando termine onde "INFO" termina:
+# "INFOX" e recusado. Sem isso, qualquer prefixo passava.
+#
+# TODO: trocar por separacao de campos e tabela de despacho
+#       (Etapa 1 do plano)
 # ------------------------------------------------------------
 despachar_operacao:
-    bltz $s1, despachar_arquivo   # -1 = falha ao abrir
-    beqz $s1, despachar_erro      # 0  = arquivo vazio
+    bltz $s1, despachar_arquivo    # -1 = falha de arquivo
+    beqz $s1, despachar_vazio      #  0 = arquivo vazio
 
     la   $t0, buf_entrada
     la   $t1, cmd_info
-    li   $t2, 4
 comparar_info:
-    beqz $t2, despachar_info
     lb   $t3, 0($t0)
     lb   $t4, 0($t1)
+    beqz $t4, comparar_fim         # fim do comando esperado
     bne  $t3, $t4, despachar_erro
     addiu $t0, $t0, 1
     addiu $t1, $t1, 1
-    addiu $t2, $t2, -1
     j    comparar_info
 
-despachar_info:
+comparar_fim:
+    bnez $t3, despachar_erro       # sobrou texto depois do comando
     la   $s2, resp_info
+    jr   $ra
+
+despachar_vazio:
+    la   $s2, resp_erro_vazio
     jr   $ra
 
 despachar_erro:
@@ -162,10 +218,3 @@ tamanho_loop:
     j    tamanho_loop
 tamanho_fim:
     jr   $ra
-
-# ------------------------------------------------------------
-# encerrar_programa
-# ------------------------------------------------------------
-encerrar_programa:
-    li   $v0, SYS_EXIT
-    syscall
