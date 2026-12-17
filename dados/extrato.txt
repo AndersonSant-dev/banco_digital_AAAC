@@ -1,0 +1,40 @@
+Alysson;Pix R$ 100,00 Remetente Alysson;+;10000
+Alysson;Pagamento QR Code (165);-;1000
+Alysson;Compra no crédito - Supermercado;C;5000
+Alysson;Pagamento de fatura;-;5000
+Alysson;Pix R$ 30,00 Remetente Alysson;+;3000
+Alysson;Pix R$ 10.500,00 Remetente Alysson;+;1050000
+Alysson;Pix R$ 800,00 Remetente Alysson;+;80000
+Alysson;Pix R$ 2.500,00 Remetente Alysson;+;250000
+Alysson;Empréstimo contratado;+;100000
+Alysson;Pagamento de empréstimo;-;110000
+Alysson;Pix R$ 5.000,00 Remetente Alysson;+;500000
+Alysson;Pagamento QR Code (chave pix);-;10000
+Alysson;Pagamento QR Code (abc);-;2000
+Alysson;Pagamento QR Code (a);-;230
+Alysson;Pagamento QR Code (abc);-;2000
+Alysson;Pagamento QR Code (abc);-;1000
+Alysson;Pix R$ 1.000.000,00 Remetente Alysson;+;100000000
+Alysson;Pix R$ 1.000.000,00 Remetente Alysson;+;100000000
+Cauã;Pix R$ 100,00 Remetente Alysson;+;10000
+Cauã;Pix R$ 50,00 Remetente Alysson;+;5000
+Alysson;Pix R$ 100,00 Remetente Alysson;+;10000
+Cauã;Pix de Alysson para chave chavepixCauã;+;2000
+Alysson;Pix de Alysson para chave chavepixCauã;-;2000
+Cauã;Pix de Alysson para chave chavepixCauã;+;2000
+Alysson;Pix de Alysson para chave chavepixCauã;-;2000
+Cauã;Pix de Alysson para chave chavepixCauã;+;5000
+Alysson;Pix de Alysson para chave chavepixCauã;-;5000
+Cauã;Pagamento QR Code (aaa);-;1000
+Cauã;Pagamento QR Code (aa);-;1000
+Alysson;Empréstimo contratado;+;100000
+Alysson;Renegociação de empréstimo;R;126500
+Alysson;Pagamento de empréstimo;-;10000
+Alysson;Pagamento de empréstimo;-;116500
+Cauã;Pix de Alysson para chave chavepixCauã;+;200
+Alysson;Pix de Alysson para chave chavepixCauã;-;200
+Cauã;Pix de Alysson para chave chavepixCauã;+;1000
+Alysson;Pix de Alysson para chave chavepixCauã;-;1000
+teste2;Pix R$ 100,00 Remetente teste2;+;10000
+teste1;Pix de teste2 para chave 1010;+;1000
+teste2;Pix de teste2 para chave 1010;-;1000
